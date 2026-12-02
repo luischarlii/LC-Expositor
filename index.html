@@ -247,7 +247,7 @@ p,label{color:var(--mu);font-size:14px;margin:6px 0}
 <option value="top">Mi cara arriba y el fondo abajo</option>
 <option value="bottom">Mi cara abajo y el fondo arriba</option>
 </select>
-<label>Alejar mi cámara: <input type="range" id="far" min="0" max="100" value="40"></label>
+<label>Alejar mi cámara (media pantalla): <input type="range" id="far" min="0" max="100" value="0"></label>
 <div id="sndRow">
 <label><input type="checkbox" id="snd" checked> Grabar también el audio del video (usa audífonos)</label>
 <label>Volumen del video: <input type="range" id="vol" min="0" max="1" step="0.05" value="0.6"></label>
@@ -292,7 +292,7 @@ function setupSize(){
   const vw=bgEl.videoWidth||bgEl.naturalWidth,vh=bgEl.videoHeight||bgEl.naturalHeight,mx=1280;
   if(vw>=vh){W=mx;H=mx*vh/vw}else{H=mx;W=mx*vw/vh}
   W=Math.round(W/2)*2;H=Math.round(H/2)*2;
-  iar=W>=H?16/9:9/16;
+  iar=3/4;
   inset.w=Math.round(W>=H?W*0.3:W*0.42);inset.h=Math.round(inset.w/iar);
   inset.x=W-inset.w-24;inset.y=24;
   const cv=$("cv");cv.width=W;cv.height=H;
